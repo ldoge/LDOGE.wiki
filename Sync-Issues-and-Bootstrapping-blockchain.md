@@ -55,6 +55,6 @@ Now restart your wallet and leave it on!
 
 If you are in hurry, you can fast forward syncing by downloading the LiteDoge blockchain and bootstrapping it. Download the `bootstrap.dat` file and unpack it replacing everything except `wallet.dat` and `litedoge.conf` in your data directory, and restart the wallet. This time syncing should take only less than hour to complete!
 
-Download bootstrap.dat: https://mega.nz/#!DxICFL7C!ZHUTb0SDz3LPQq4PobHbrOF46RE8Q5ZgJbjb-MqIHJI
+Download bootstrap.dat: https://mega.nz/#!ehpWjDYR!jI7rrFg0tPICUm_WiLqmpRuA1IlmcN3NBSNQzWujDFU
 
 Close LiteDoge wallet before bootstrapping!
