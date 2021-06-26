@@ -16,11 +16,34 @@ C:\Users\<put-your-username-here>\AppData\Roaming\LiteDoge\
 /Users/<put-your-username-here>/Library/Application Support/LiteDoge/
 ```
 
+# Bootstrapping or Snapshot file help  
+```
+Adding snapshot files, or a bootstrap file to the blockchain LDOGE directory.
+If you are in hurry, you can fast forward syncing by downloading the LiteDoge blockchain and bootstrapping or snapshotting it. Make sure your wallet is closed. Download the snapshot files and unpack it replacing everything except `wallet.dat` and `litedoge.conf` in your data directory, or use the bootstrap and just download only the single file called bootstrap.dat and add it to the same directory as you would add the snapshot files and restart the wallet. This time syncing should take only less than hour to complete!
+
+Snapshot download - http://more-magic.org/ldoge_snapshots/
+Download bootstrap.dat - https://drive.google.com/file/d/1llCLv2GJofvEScYbTC1QlkvA2GuqJ5J_/view?usp=sharing
+
+Close LiteDoge wallet before bootstrapping or snapshotting!
+```
 # Resolve sync issues by adding nodes to `litedoge.conf`
 
-Create a file called `litedoge.conf` in your data directory and add following lines to speed up syncing:
+In the LiteDoge directory save a TXT file to where the blockchain is stored, and rename a file as litedoge.conf in your data directory and add following lines to speed up syncing:
+
 
 ```
+server=1
+listen=1
+port=17014
+rpcport=17015
+maxconnections=8
+gen=0
+dns=1
+testnet=0
+allowreceivebyip=1
+dnsseed=1
+rpcuser=any string of numbers and letters to make up a username like adbacbnk34533
+rpcpassword=any password
 addnode=46.4.37.190
 addnode=134.255.218.110
 addnode=213.133.99.84
@@ -51,10 +74,3 @@ addnode=86.205.155.158
 
 Now restart your wallet and leave it on!
 
-# Bootstrapping the blockchain
-
-If you are in hurry, you can fast forward syncing by downloading the LiteDoge blockchain and bootstrapping it. Download the `bootstrap.dat` file and unpack it replacing everything except `wallet.dat` and `litedoge.conf` in your data directory, and restart the wallet. This time syncing should take only less than hour to complete!
-
-Download bootstrap.dat: https://mega.nz/#!ehpWjDYR!jI7rrFg0tPICUm_WiLqmpRuA1IlmcN3NBSNQzWujDFU
-
-Close LiteDoge wallet before bootstrapping!
