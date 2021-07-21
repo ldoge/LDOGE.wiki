@@ -21,7 +21,7 @@ C:\Users\<put-your-username-here>\AppData\Roaming\LiteDoge\
 Adding snapshot files, or a bootstrap file to the blockchain LDOGE directory.
 If you are in hurry, you can fast forward syncing by downloading the LiteDoge blockchain and bootstrapping or snapshotting it. Make sure your wallet is closed. Download the snapshot files and unpack it replacing everything except `wallet.dat` and `litedoge.conf` in your data directory, or use the bootstrap and just download only the single file called bootstrap.dat and add it to the same directory as you would add the snapshot files and restart the wallet. This time syncing should take only less than hour to complete!
 
-Snapshot download - http://more-magic.org/ldoge_snapshots/
+Snapshot download - https://drive.google.com/file/d/1WsEsYIw5SR7wUVA-xwCECYidqJEi8Wzl/view?usp=sharing 7/09/2021
 Download bootstrap.dat - https://drive.google.com/file/d/1llCLv2GJofvEScYbTC1QlkvA2GuqJ5J_/view?usp=sharing
 
 Close LiteDoge wallet before bootstrapping or snapshotting!
@@ -73,4 +73,3 @@ addnode=86.205.155.158
 ```
 
 Now restart your wallet and leave it on!
-
