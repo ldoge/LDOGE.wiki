@@ -131,7 +131,7 @@ server=1
 rpcuser=litedogerpc
 rpcpassword=
 rpcallowip=127.0.0.1
-rpcport=9332
+rpcport=17015
 
 txindex=1
 
@@ -247,18 +247,19 @@ Then copy `/home/litedoge/.litedoge/wallet.dat` and store it somewhere safe.
 
 While waiting for sync to complete, read more about LiteDoge at:
 
-Official website: http://www.ldoge.tech/
+Official website: http://www.litedogeofficial.org
 
 Reddit: https://reddit.com/r/litedoge
 
-Discord: https://discord.gg/BX9XVMS
+Discord: https://discord.gg/dVWy7MqE2J
+
+Block Explorer: https://explorer.ldoge-wow.com/
 
 Bitcointalk thread 1: https://bitcointalk.org/index.php?topic=1077390.0
 
 Bitcointalk thread 2: https://bitcointalk.org/index.php?topic=1308769.0
 
-Original repository and development guide: https://github.com/vashshawn/LDOGE
-
+Original repository and development guide: https://github.com/ldoge/LDOGE
 and 
 
 ```
@@ -350,7 +351,7 @@ ldoge listtransactions
 ]
 ```
 
-You can also check your staking status on LDOGE explorer at http://ldoge.miningalts.com/
+You can also check your staking status on LDOGE explorer at http://blocks.litedogeofficial.org/
 
 With 3,000,000 LDOGE you should be getting rewards about twice a day.
 
@@ -371,6 +372,14 @@ ldoge walletpassphrase your-strong-password-here 99999999 true
 ```
 
 # Clear history
+for bash in particular, this can be achieved at the beginning, not only at the end
+
+https://www.gnu.org/software/bash/manual/bash.html#index-HISTFILE
+
+used like:
+
+$ HISTFILE=/dev/null bash
+$ _
 
 It might be a good idea to clear history after using wallet passphrase from command line
 
