@@ -59,7 +59,7 @@ sudo useradd -s /usr/sbin/nologin -m litedoge
 Clone the updated litedoge repository:
 
 ```
-cd /home/litedoge && git clone https://github.com/vashshawn/LDOGE litedoge
+cd /home/litedoge && git clone https://github.com/ldoge/LDOGE litedoge
 
 sudo chown -R litedoge:litedoge litedoge  
 ```
@@ -274,7 +274,7 @@ When blockchain is fully synced, use ´getnewaddress´ to get a new LDOGE addres
 ldoge getnewaddress
 ```
 
-command returns address-hash like [`dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS`](http://ranking.ldoge.info/address/dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS). Send your LDOGEs to your address.
+command returns address-hash like [`dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS`](http://blocks.litedogeofficial.org/address/dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS). Send your LDOGEs to your address.
 
 Wait few seconds and check your balance:
 
