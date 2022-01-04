@@ -75,7 +75,7 @@ cd /home/litedoge/litedoge/src && sudo -u litedoge make -f makefile.unix
 Move litedoged to path:
 
 ```
-cp /home/litedoge/litedoge/src/litedoged /bin/litedoged
+cp /home/litedoge /bin/litedoge
 ```
 
 # Configure litedoged
@@ -171,7 +171,7 @@ Description=Litedoge daemon
 After=network.target
 
 [Service]
-ExecStart=/bin/litedoged -datadir=/home/litedoge/.litedoge
+ExecStart=/bin/1doge -datadir=/home/litedoge/.litedoge
 WorkingDirectory=/home/litedoge/.litedoge
 Type=forking
 User=litedoge
@@ -209,12 +209,12 @@ Since we have created an alias for the service, we will be able to work with it 
 service litedoge start|stop|restart|status
 ```
 
-# Create `ldoge` run script for daemon
+# Create `litedoged` run script for daemon
 
 ```
-cat << "EOF" | sudo tee /bin/ldoge
+cat << "EOF" | sudo tee /bin/litedoged
 
-/bin/litedoged -datadir=/home/litedoge/.litedoge "$@"
+/bin/litedoge -datadir=/home/litedoge/.litedoge "$@"
 
 EOF
 ```
@@ -222,7 +222,7 @@ EOF
 Chmod 
 
 ```
-chmod a+x /bin/ldoge
+chmod a+x /bin/litedoged
 ```
 
 # Follow litedoged logs
@@ -236,7 +236,7 @@ tail -f /home/litedoge/.litedoge/debug.log
 First encrypt your wallet:
 
 ```
-ldoge encryptwallet your-strong-password-here
+litedoged encryptwallet your-strong-password-here
 
 service litedoge restart
 ```
@@ -263,7 +263,7 @@ Original repository and development guide: https://github.com/ldoge/LDOGE
 and 
 
 ```
-ldoge help
+litedoged help
 ```
 
 # Receive LDOGE
@@ -271,7 +271,7 @@ ldoge help
 When blockchain is fully synced, use ´getnewaddress´ to get a new LDOGE address:
 
 ```
-ldoge getnewaddress
+litedoged getnewaddress
 ```
 
 command returns address-hash like [`dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS`](http://blocks.litedogeofficial.org/address/dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS). Send your LDOGEs to your address.
@@ -279,7 +279,7 @@ command returns address-hash like [`dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS`](http://
 Wait few seconds and check your balance:
 
 ```
-ldoge getbalance
+litedoged getbalance
 ```
 
 Note: this will return your spendable balance. When you are staking, `getbalance` will be lower than your actual wallet balance.
@@ -288,14 +288,14 @@ Note: this will return your spendable balance. When you are staking, `getbalance
 
 You can earn LiteDoge by validating block transactions.
 
-Keep your coins for at least 8 hours in your wallet and they will be eligible for staking.
+Keep your coins for at least 8 hours in your wallet and they will be eligible for staking. 8 hours wait to be elidable for solving blocks after having a coin balance in wallet and also after those coins earn a stake, to allow others a chance a a stake/interest block reward for solving a block. 
 
-The time needed to get stake reward depends on the number of coins you hold in your wallet.
+The time needed to get stake reward depends on the number of coins you hold in your wallet. 
 
 Unlock wallet for staking for 99999999 seconds which is ~3,1709791667 years
 
 ```
-ldoge walletpassphrase your-strong-password-here 99999999 true
+litedoged walletpassphrase your-strong-password-here 99999999 true
 ```
 
 Fourth parameter `true` means `[stakingonly]`
@@ -307,7 +307,7 @@ Note: When litedoged is restarted, you'll need to unlock your wallet manually to
 Check node info for balances:
 
 ```
-ldoge getinfo
+litedoged getinfo
 
 {
     ...
@@ -323,7 +323,7 @@ ldoge getinfo
 Check staking status:
 
 ```
-ldoge getstakinginfo
+litedoged getstakinginfo
 
 {
     "enabled" : true, // Staking is on
@@ -335,7 +335,7 @@ ldoge getstakinginfo
 Check last transactions for paid rewards:
 
 ```
-ldoge listtransactions
+litedoged listtransactions
 
 [
     ...
@@ -360,15 +360,15 @@ With 3,000,000 LDOGE you should be getting rewards about twice a day.
 Unlock wallet for 60 secs and move your LDOGEs back to other wallet (replace hash with your address):
 
 ```
-ldoge walletpassphrase your-strong-password-here 60
+litedoged walletpassphrase your-strong-password-here 60
 
-ldoge sendtoaddress dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS amount-ldoge-to-send
+llitedoged sendtoaddress dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS amount-ldoge-to-send
 ```
 
 Unlock your wallet again for staking
 
 ```
-ldoge walletpassphrase your-strong-password-here 99999999 true
+litedoged walletpassphrase your-strong-password-here 99999999 true
 ```
 
 # Clear history
