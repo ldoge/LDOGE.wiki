@@ -38,9 +38,12 @@ apt update -qqy --fix-missing \
 Install dependencies:
 
 ```
-sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git
+sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git libtool autotools-dev automake pkg-config bsdmainutils curl ca-certificates ccache python3 rsync git procps bison
 
-sudo apt-get install libstdc++-8-dev
+sudo apt-get install bc python3-zmq libboost-dev libboost-all-dev libssl-dev libdb++-dev libleveldb-dev libstdc++-8-dev
+
+
+sudo add-apt-repository ppa:bitcoin-cash-node/ppa
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo add-apt-repository ppa:rock-core/qt4
 sudo add-apt-repository ppa:luke-jr/bitcoincore
@@ -54,6 +57,8 @@ sudo apt-get install libssl1.0-dev libssl1.0.0 -y
 sudo apt-get install qt5-default -y
 sudo apt-get install libevent-dev -y
 sudo apt-get update 
+
+
 ```
 
 # Create user
@@ -198,6 +203,7 @@ Enable the service:
 
 ```
 systemctl daemon-reload && sudo systemctl enable litedoge.service
+sudo apt-get update 
 ```
 
 Every time you change something in `/lib/systemd/system/litedoge.service`, you need to run `systemctl daemon-reload`.
@@ -256,7 +262,7 @@ Official website: http://www.litedogeofficial.org
 
 Reddit: https://reddit.com/r/litedoge
 
-Discord: https://discord.gg/h6zjKn2wAu
+Discord: https://discord.gg/dVWy7MqE2J
 
 Block Explorer: https://blocks.litedogeofficial.org
 
@@ -370,7 +376,7 @@ Unlock wallet for 60 secs and move your LDOGEs back to other wallet (replace has
 ```
 litedoged walletpassphrase your-strong-password-here 60
 
-llitedoged sendtoaddress dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS amount-ldoge-to-send
+litedoged sendtoaddress dJ68iVea94kWWgR4DFStwMnUzZUs4uVDhS amount-ldoge-to-send
 ```
 
 Unlock your wallet again for staking
@@ -388,3 +394,5 @@ used like
 It might be a good idea to clear history after using wallet passphrase from command line
 $ HISTFILE=/dev/null bash
 $ _
+
+![8b55011e9d71b1e9da2ebfb528d43268](https://user-images.githubusercontent.com/5961238/211215038-2750a8cf-c25d-4d4e-afdd-43931d918841.jpg) If you make a LDOGE node you are apart of the LDOGE network goldstars helping out the LDOGE blockchain stay strong!
