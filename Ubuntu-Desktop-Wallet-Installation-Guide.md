@@ -16,12 +16,25 @@ sudo apt-get update -qqy --fix-missing \
 Install Litedoge dependencies:
 
 ```
-sudo apt-get install build-essential -y \
-    && apt-get install libssl-dev -y \
-    && apt-get install libdb++-dev -y \
-    && apt-get install libboost-all-dev -y \
-    && apt-get install libminiupnpc-dev -y \
-    && apt-get install git -y
+sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git
+
+sudo apt-get install libstdc++-8-dev
+
+
+sudo add-apt-repository ppa:bitcoin-cash-node/ppa
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo add-apt-repository ppa:rock-core/qt4
+sudo add-apt-repository ppa:luke-jr/bitcoincore
+sudo apt-add-repository -y ppa:rael-gc/rvm      for libssl1.0-dev
+sudo apt-get update 
+sudo apt-get install libdb4.8++-dev libdb4.8-dev -y
+sudo apt install qt4-dev-tools libqt4-dev libleveldb-dev -y
+sudo apt-get install qttools5-dev-tools libprotobuf-dev protobuf-compiler -y
+sudo apt-get install qttools5-dev -y
+sudo apt-get install libssl1.0-dev libssl1.0.0 -y
+sudo apt-get install qt5-default -y
+sudo apt-get install libevent-dev -y
+sudo apt-get update 
 ```
 
 # Download LiteDoge Core
@@ -46,9 +59,9 @@ sudo apt install qt5-default qt5-qmake qtbase5-dev-tools qttools5-dev-tools \
 Configure and build LiteDoge-QT
 
 ```
-qmake
+qmake makes a FULL CORE GUI
 
-make
+make makes a NON GUI DEAMON 
 ```
 
 # Running LiteDoge-QT
