@@ -13,12 +13,12 @@ sudo apt-get update -qqy --fix-missing \
     && apt-get autoremove -y --purge
 ```
 
-Install Litedoge dependencies:
+Install Litedoge dependencies and  QT build tools::
 
 ```
-sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git
+sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git libtool autotools-dev automake pkg-config bsdmainutils curl ca-certificates ccache python3 rsync git procps bison
 
-sudo apt-get install libstdc++-8-dev
+sudo apt-get install bc python3-zmq libboost-dev libboost-all-dev libssl-dev libdb++-dev libleveldb-dev libstdc++-8-dev
 
 
 sudo add-apt-repository ppa:bitcoin-cash-node/ppa
@@ -35,6 +35,7 @@ sudo apt-get install libssl1.0-dev libssl1.0.0 -y
 sudo apt-get install qt5-default -y
 sudo apt-get install libevent-dev -y
 sudo apt-get update 
+
 ```
 
 # Download LiteDoge Core
@@ -42,26 +43,16 @@ sudo apt-get update
 Clone the litedoge source code and cd into litedoge
 
 ```
-git clone https://github.com/vashshawn/LDOGE && cd LDOGE
+git clone https://github.com/ldoge/LDOGE && cd LDOGE
 ```
 
 # Build the LiteDoge-QT wallet
-
-Install QT build tools:
-
-```
-sudo apt install qt5-default qt5-qmake qtbase5-dev-tools qttools5-dev-tools \
-    build-essential libboost-dev libboost-system-dev \
-    libboost-filesystem-dev libboost-program-options-dev libboost-thread-dev \
-    libssl-dev libdb++-dev libminiupnpc-dev
-```
-
-Configure and build LiteDoge-QT
-
 ```
 qmake makes a FULL CORE GUI
 
+command: qmake -qt5 USE_DBUS=1 USE_UPNP=1 USE_QRCODE=1 litedoge-qt.pro
 make makes a NON GUI DEAMON 
+command: make -qt5 USE_DBUS=- USE_UPNP=1 USE_QRCODE=- litedoge-qt.pro
 ```
 
 # Running LiteDoge-QT
@@ -73,4 +64,4 @@ LiteDoge QT Wallet is now available at ./LiteDoge-QT
 
 # Extras
 
-* [Fixing Sync Issues and Bootstrapping blockchain](/vashshawn/LDOGE/wiki/Sync-Issues-and-Bootstrapping-blockchain)
+* [Fixing Sync Issues and Bootstrapping blockchain](/ldoge/LDOGE/wiki/Sync-Issues-and-Bootstrapping-blockchain)
