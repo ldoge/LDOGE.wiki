@@ -5,11 +5,12 @@ LiteDoge wallet is a program that participates the p2p network as a full node by
 Download and install
 Download LiteDoge Wallet for Windows
 
-https://github.com/vashshawn/LDOGE/releases/download/v3.4.1.1/litedoge-qt.3.4.1.1.Win.zip
+https://github.com/ldoge/LDOGE/releases/download/3.6.0.1/litedoge-gui-winx32.exe
+https://github.com/ldoge/LDOGE/releases/download/3.6.0.1/litedoge-gui-winx64.exe
 
 Download LiteDoge Wallet for Mac OS X
 
-https://github.com/vashshawn/LDOGE/releases/download/v3.4.1.1/LiteDoge-Qt-Mac-v3.4.1.1.dmg
+https://github.com/ldoge/LDOGE/releases/download/3.6.0.1/LiteDoge-Qt.dmg
 
 Linux installation guide
 
@@ -28,38 +29,43 @@ C:\Users\<put-your-username-here>\AppData\Roaming\LiteDoge\
 
 # Max OS X
 /Users/<put-your-username-here>/Library/Application Support/LiteDoge/
-Create a file called litedoge.conf in your data directory and add following lines to speed up syncing:
+Create a file called using nodepad or any writing program save as a .txt file and rename the file along with the extension name litedoge.conf in your data directory and add following lines to speed up syncing:
 
-addnode=46.4.37.190
-addnode=134.255.218.110
-addnode=213.133.99.84
-addnode=66.214.14.254
-addnode=73.120.71.189
-addnode=108.21.75.150
-addnode=71.197.143.70
-addnode=188.153.14.20
-addnode=23.152.0.212
-addnode=167.160.36.7
-addnode=198.245.50.213
-addnode=85.24.143.58
-addnode=176.9.140.80
-addnode=85.169.119.40
-addnode=50.142.213.254
-addnode=192.52.167.158
-addnode=45.50.58.160
-addnode=24.76.220.10
-addnode=174.102.232.161
-addnode=82.44.44.253
-addnode=68.36.216.167
-addnode=76.18.225.234
-addnode=98.193.5.149
-addnode=173.68.191.206
-addnode=24.44.96.51
-addnode=86.205.155.158
+server=1
+listen=1
+port=17014
+rpcport=17015
+maxconnections=50
+gen=0
+dns=1
+testnet=0
+allowreceivebyip=1
+dnsseed=1
+rpcuser=any string of numbers and letters to make up a username like adbacbnk34533
+rpcpassword=any password
+addnode=108.95.86.140
+addnode=122.173.31.90
+addnode=154.246.247.104
+addnode=154.57.7.131
+addnode=174.84.66.125
+addnode=185.220.100.252
+addnode=185.236.200.18
+addnode=195.46.187.110
+addnode=24.18.45.238
+addnode=46.223.163.38
+addnode=67.173.133.238
+addnode=68.134.231.97
+addnode=71.196.70.246
+addnode=71.84.23.132
+addnode=87.116.165.147
+addnode=87.123.244.103
+addnode=87.123.244.98
+addnode=88.78.111.11
+addnode=95.217.77.209
 Now restart your wallet and leave it on!
 
 Optional: Bootstrapping the blockchain
-Download bootstrap.dat: https://mega.nz/#!DxICFL7C!ZHUTb0SDz3LPQq4PobHbrOF46RE8Q5ZgJbjb-MqIHJI
+Download bootstrap.dat: https://t.co/NT1u4Fvk3n
 
 If you are in hurry, you can fast forward syncing by downloading the blockchain and bootstrapping it. Download the bootstrap.dat file and unpack it replacing everything except wallet.dat and litedoge.conf in your data directory, and restart the wallet. This time syncing should take only less than hour to complete!
 
