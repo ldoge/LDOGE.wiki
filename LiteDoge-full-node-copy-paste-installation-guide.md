@@ -1,10 +1,10 @@
-Copy-paste unix commands to run a full litedoge node and start staking. 
+Copy-paste unix commands to run a full litedoge node non gui command line deamon and start staking. 
 
-This guide walks you trough installing the wallet and begin playing around with purchasing, staking and moving small amounts of cryptocurrency around.
+This guide walks you trough installing the wallet and begin playing around with installing a wallet and moving small amounts of cryptocurrency around.
 
 # Server and operating system
 
-Litedoge runs on any unix or BSD server. Even Raspberry PI. In this guide I'll focus on Ubuntu 16.04 running on a cloud server.
+Litedoge runs on any unix or BSD server. Even Raspberry PI. In this guide I'll focus on Ubuntu 22 running on a cloud server.
 
 Here are few host providers who offer cheap virtual private servers (vps) for international customers:
 
@@ -38,12 +38,22 @@ apt update -qqy --fix-missing \
 Install dependencies:
 
 ```
-apt install build-essential -y \
-    && apt install libssl-dev -y \
-    && apt install libdb++-dev -y \
-    && apt install libboost-all-dev -y \
-    && apt install libminiupnpc-dev -y \
-    && apt install git -y
+sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git
+
+sudo apt-get install libstdc++-8-dev
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo add-apt-repository ppa:rock-core/qt4
+sudo add-apt-repository ppa:luke-jr/bitcoincore
+sudo apt-add-repository -y ppa:rael-gc/rvm      for libssl1.0-dev
+sudo apt-get update 
+sudo apt-get install libdb4.8++-dev libdb4.8-dev -y
+sudo apt install qt4-dev-tools libqt4-dev libleveldb-dev -y
+sudo apt-get install qttools5-dev-tools libprotobuf-dev protobuf-compiler -y
+sudo apt-get install qttools5-dev -y
+sudo apt-get install libssl1.0-dev libssl1.0.0 -y
+sudo apt-get install qt5-default -y
+sudo apt-get install libevent-dev -y
+sudo apt-get update 
 ```
 
 # Create user
@@ -93,30 +103,25 @@ Note: you need to add strong `rpcpassword` before copy-pasting this:
 ```
 cat << "EOF" | sudo tee /home/litedoge/.litedoge/litedoge.conf
 
-addnode=23.152.0.212
-addnode=167.160.36.7
-addnode=198.245.50.213
-addnode=85.24.143.58
-addnode=176.9.140.80
-addnode=85.169.119.40
-addnode=50.142.213.254
-addnode=192.52.167.158
-addnode=45.50.58.160
-addnode=24.76.220.10
-addnode=174.102.232.161
-addnode=82.44.44.253
-addnode=68.36.216.167
-addnode=76.18.225.234
-addnode=98.193.5.149
-addnode=173.68.191.206
-addnode=24.44.96.51
-addnode=86.205.155.158
-# addnode=192.169.7.131
-# addnode=167.160.36.13
-# addnode=74.118.157.122
-# addnode=167.160.36.9
-# addnode=185.69.55.165
-# addnode=72.241.235.204
+addnode=108.95.86.140
+addnode=122.173.31.90
+addnode=154.246.247.104
+addnode=154.57.7.131
+addnode=174.84.66.125
+addnode=185.220.100.252
+addnode=185.236.200.18
+addnode=195.46.187.110
+addnode=24.18.45.238
+addnode=46.223.163.38
+addnode=67.173.133.238
+addnode=68.134.231.97
+addnode=71.196.70.246
+addnode=71.84.23.132
+addnode=87.116.165.147
+addnode=87.123.244.103
+addnode=87.123.244.98
+addnode=88.78.111.11
+addnode=95.217.77.209
 
 # If you get too many errors in initial sync, try limiting maxconnections to 3
 #maxconnections=3
@@ -128,11 +133,11 @@ stake=1
 
 daemon=1
 server=1
-rpcuser=litedogerpc
-rpcpassword=
+rpcuser=litedogerpc or anything you want it to be
+rpcpassword=anything you want it to be
 rpcallowip=127.0.0.1
 rpcport=17015
-
+port=17014
 txindex=1
 
 EOF
@@ -140,7 +145,7 @@ EOF
 
 # Optional: Bootstrap blockchain
 
-You can download the blockchain to make initial sync faster. You'll find it from bitcointalk's litedoge threads or discord chat.
+You can download the blockchain to make initial sync faster. You'll find it from bitcointalk's, discord, main website, or twitter.
 
 Copy file `bootstrap.dat` to litedoge datadir `/home/litedoge/.litedoge` before starting the server.
 
@@ -251,16 +256,16 @@ Official website: http://www.litedogeofficial.org
 
 Reddit: https://reddit.com/r/litedoge
 
-Discord: https://discord.gg/dVWy7MqE2J
+Discord: https://discord.gg/h6zjKn2wAu
 
-Block Explorer: https://explorer.ldoge-wow.com/
+Block Explorer: https://blocks.litedogeofficial.org
 
 Bitcointalk thread 1: https://bitcointalk.org/index.php?topic=1077390.0
 
 Bitcointalk thread 2: https://bitcointalk.org/index.php?topic=1308769.0
 
 Original repository and development guide: https://github.com/ldoge/LDOGE
-and 
+
 
 ```
 litedoged help
@@ -298,9 +303,7 @@ Unlock wallet for staking for 99999999 seconds which is ~3,1709791667 years
 litedoged walletpassphrase your-strong-password-here 99999999 true
 ```
 
-Fourth parameter `true` means `[stakingonly]`
 
-Note: When litedoged is restarted, you'll need to unlock your wallet manually to resume staking.
 
 # Check staking status
 
@@ -322,12 +325,17 @@ litedoged getinfo
 
 Check staking status:
 
+staking=1
+stake=1 
+1 parameter means `on` while 0 means `off`  
+
+Note: When litedoged is restarted, you'll need to unlock your wallet manually to resume staking.
 ```
 litedoged getstakinginfo
 
 {
     "enabled" : true, // Staking is on
-    "staking" : true, // You have had coins for at least 8 hours in your wallet and they are eligible for staking. 
+    "staking" : true, // You have had coins for at least 8 hours in your wallet not moved around, then they are eligible for staking. 
     ...
 }
 ```
@@ -376,13 +384,7 @@ for bash in particular, this can be achieved at the beginning, not only at the e
 
 https://www.gnu.org/software/bash/manual/bash.html#index-HISTFILE
 
-used like:
-
+used like
+It might be a good idea to clear history after using wallet passphrase from command line
 $ HISTFILE=/dev/null bash
 $ _
-
-It might be a good idea to clear history after using wallet passphrase from command line
-
-```
-cat /dev/null > ~/.bash_history && history -c && exit
-```
