@@ -38,8 +38,7 @@ apt update -qqy --fix-missing \
 Install dependencies:
 
 ```
-sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git libtool autotools-dev automake pkg-config bsdmainutils curl ca-certificates ccache python3 rsync git procps bison
-
+sudo apt-get install build-essential libsqlite3-dev -y libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev git libtool autotools-dev libqt5webkit5-dev automake pkg-config bsdmainutils curl ca-certificates ccache python3 rsync git procps bison
 sudo apt-get install bc python3-zmq libboost-dev libboost-all-dev libssl-dev libdb++-dev libleveldb-dev libstdc++-8-dev
 
 
