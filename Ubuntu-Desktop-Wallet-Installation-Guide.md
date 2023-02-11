@@ -34,6 +34,7 @@ sudo apt-get install qttools5-dev -y
 sudo apt-get install libssl1.0-dev libssl1.0.0 -y
 sudo apt-get install qt5-default -y
 sudo apt-get install libevent-dev -y
+sudo apt-get install libqt5webkit5-dev
 sudo apt-get update 
 
 ```
