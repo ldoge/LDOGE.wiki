@@ -15,7 +15,7 @@ Then install Homebrew from https://brew.sh
 # Dependencies
 
 ```
-brew install openssl berkeley-db4 miniupnpc
+brew install openssl berkeley-db4 miniupnpc libqt5webkit5-dev sudo
 brew link --force berkeley-db4
 brew upgrade openssl
 
