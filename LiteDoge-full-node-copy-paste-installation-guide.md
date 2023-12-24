@@ -389,15 +389,10 @@ for bash in particular, this can be achieved at the beginning, not only at the e
 
 https://www.gnu.org/software/bash/manual/bash.html#index-HISTFILE
 
-used like
-$ HISTFILE=/dev/null
-
-
+HISTFILE=/dev/null
 that makes bash stop recording new history
 
 history -c
+that erases any precious history
 
-
-that erases any previous history
-
-![8b55011e9d71b1e9da2ebfb528d43268](https://user-images.githubusercontent.com/5961238/211215038-2750a8cf-c25d-4d4e-afdd-43931d918841.jpg) If you make a LDOGE node you are apart of the LDOGE network goldstars helping out the LDOGE blockchain stay strong!
+![8b55011e9d71b1e9da2ebfb528d43268](https://user-images.githubusercontent.com/5961238/211215038-2750a8cf-c25d-4d4e-afdd-43931d918841.jpg) If you make a LDOGE node you are apart of the LDOGE network helping out the LDOGE blockchain stay strong!
