@@ -14,7 +14,7 @@ https://github.com/ldoge/LDOGE/releases/download/3.6.0.1/LiteDoge-Qt.dmg
 
 Linux installation guide
 
-https://github.com/vashshawn/LDOGE/wiki/Ubuntu-Desktop-Wallet-Installation-Guide
+https://github.com/ldoge/LDOGE/wiki/Ubuntu-Desktop-Wallet-Installation-Guide
 
 After downloading and installing the wallet, program creates the data directories and wallet.dat, and begins downloading the LiteDoge blockchain. Location of the data directory depends on your operating system:
 
